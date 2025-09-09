@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2196F3">
+    
+    <title>Bluetooth Controller</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- PWA манифест -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Заголовок -->
+        <header class="app-header">
+            <h1>Bluetooth Controller</h1>
+            <div class="connection-indicator" id="connectionIndicator">
+                <span class="indicator-dot"></span>
+                <span class="indicator-text">Отключено</span>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="app-main">
+            <!-- Блок подключения -->
+            <section class="connection-section">
+                <button class="btn btn-primary btn-large" id="connectBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24">
+                        <path d="M14.88,11.53L16.41,10L12,5.59L10.24,7.35L13.41,10.53L10.24,13.71L12,15.47L14.88,11.53M8,7.35L5.12,10.24L8.88,14L7.35,15.53L4.41,12.59L2.88,14.12L8,19.24L9.76,17.47L7.12,14.82L9.76,12.18L12.41,14.82L14.17,13.06L8,7.35Z"/>
+                    </svg>
+                    <span>Подключить устройство</span>
+                </button>
+                
+                <!-- Режим эмуляции -->
+                <div class="emulation-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="emulationMode">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Режим эмуляции (для тестирования)</span>
+                </div>
+            </section>
+
+            <!-- Блок управления -->
+            <section class="control-section" id="controlSection">
+                <h2>Управление</h2>
+                <div class="control-buttons">
+                    <button class="btn btn-control" id="sendBtn1" disabled>
+                        <span class="btn-number">1</span>
+                        <span class="btn-label">Включить</span>
+                    </button>
+                    <button class="btn btn-control" id="sendBtn0" disabled>
+                        <span class="btn-number">0</span>
+                        <span class="btn-label">Выключить</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Лог сообщений -->
+            <section class="log-section">
+                <h3>История команд</h3>
+                <div class="log-container" id="logContainer">
+                    <p class="log-empty">Нет отправленных команд</p>
+                </div>
+            </section>
+
+            <!-- Информация об устройстве -->
+            <section class="device-info" id="deviceInfo" style="display: none;">
+                <h3>Информация об устройстве</h3>
+                <div class="info-content">
+                    <div class="info-row">
+                        <span class="info-label">Имя:</span>
+                        <span class="info-value" id="deviceName">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">ID:</span>
+                        <span class="info-value" id="deviceId">—</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Футер -->
+        <footer class="app-footer">
+            <p>Bluetooth Controller v1.0</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для ошибок -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <h3>Ошибка</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn-primary" onclick="closeErrorModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
