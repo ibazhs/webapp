@@ -1,0 +1,4 @@
+# Это конфиг команды "Steam"
+nav:
+  - Введение: docs/index.md
+  - Установка: docs/installation.md
